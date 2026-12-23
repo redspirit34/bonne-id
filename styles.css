@@ -14,10 +14,10 @@
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Mode Artisans & entreprises : même site, accent bleu clair */
-body.local { --accent: #8ccbff; --accent-dark: #3f9be6; }
-body.local .btn-primary:hover { background: #a9d8ff; }
-body.local .choice[aria-pressed="true"] { background: #16242f; }
+/* Mode Artisans : même site, accent orange chaud (choisi par Rémi, le bleu clair a été écarté) */
+body.local { --accent: #ff8a4c; --accent-dark: #e2682a; }
+body.local .btn-primary:hover { background: #ffa172; }
+body.local .choice[aria-pressed="true"] { background: #33201a; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
