@@ -22,10 +22,22 @@
     trois: { nom: "Vertical, carré et large", supplement: 39 }
   };
 
+  // Mode « Artisans & entreprises » : tournage sur place, ouvert par contact.html?mode=local
+  var params = new URLSearchParams(window.location.search);
+  var LOCAL = params.get("mode") === "local";
+  var FORMULES = {
+    demi: { nom: "Demi-journée", prix: "390\u00a0€ HT" },
+    journee: { nom: "Journée", prix: "690\u00a0€ HT" },
+    mensuel: { nom: "Suivi mensuel", prix: "350\u00a0€ HT par mois" },
+    conseil: { nom: "À définir ensemble", prix: null }
+  };
+  var LOCAL_ORDER = ["formule", "activite", "objectif", "lieu", "delai", "coordonnees"];
+
   var FIGURANT_SUPP = 80; // € HT par figurant supplémentaire et par vidéo (un figurant est compris)
   var BASE = ["pack", "quantite", "format", "produit", "delai", "coordonnees"];
   // La question sur les figurants n'apparaît que pour le pack Situation + figurant
   function order() {
+    if (LOCAL) return LOCAL_ORDER;
     return answers.pack === "figurant" ? ["pack", "figurants"].concat(BASE.slice(1)) : BASE;
   }
   function figurants() {
@@ -79,6 +91,16 @@
   }
 
   function renderRecap() {
+    if (LOCAL) {
+      var fo = FORMULES[answers.formule];
+      var lr = [["Formule", fo ? fo.nom : "—"], ["Activité", answers.activite || "—"], ["Objectif", answers.objectif || "—"],
+        ["Lieu", document.getElementById("ville").value.trim() || "—"], ["Date souhaitée", answers.delai || "—"]];
+      var lh = "<h2>Votre projet</h2><dl>" + lr.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>";
+      if (fo && fo.prix) lh += '<div class="total"><span>À partir de</span><b>' + fo.prix + "</b></div>";
+      lh += '<p class="fine">Adrien vous rappelle pour ajuster la formule à votre projet. Rien à payer maintenant.</p>';
+      document.getElementById("recap").innerHTML = lh;
+      return;
+    }
     var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format];
     var e = estimate();
     var rows = [
@@ -118,6 +140,25 @@
   }
 
   function summaryText() {
+    if (LOCAL) {
+      var g = function (id) { return document.getElementById(id).value.trim(); };
+      var fo = FORMULES[answers.formule];
+      return [
+        "Nouvelle demande Artisans & entreprises depuis le site Bonne id",
+        "",
+        "Formule : " + fo.nom + (fo.prix ? " (" + fo.prix + ")" : ""),
+        "Activité : " + answers.activite,
+        "Objectif : " + answers.objectif,
+        "Lieu du tournage : " + g("ville"),
+        "Date souhaitée : " + answers.delai,
+        "Projet : " + (g("projet") || "—"),
+        "",
+        "Prénom : " + g("prenom"),
+        "Entreprise : " + (g("marque") || "—"),
+        "E-mail : " + g("email"),
+        "Téléphone : " + (g("tel") || "—")
+      ].join("\n");
+    }
     var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format], e = estimate();
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var lines = [
@@ -154,7 +195,7 @@
     warn.hidden = true;
     if (document.getElementById("societe2").value) return; // robot
     var text = summaryText();
-    var sujet = "Commande de vidéos — " + (document.getElementById("marque").value.trim() || document.getElementById("prenom").value.trim());
+    var sujet = (LOCAL ? "Projet vidéo sur place — " : "Commande de vidéos — ") + (document.getElementById("marque").value.trim() || document.getElementById("prenom").value.trim());
 
     if (cfg.formEndpoint) {
       btn.disabled = true;
@@ -174,7 +215,7 @@
 
     if (cfg.email) {
       window.location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(text);
-      finish("Plus qu'un clic&nbsp;!", "Votre messagerie vient de s'ouvrir avec votre commande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez à " + cfg.email + ".");
+      finish("Plus qu'un clic&nbsp;!", "Votre messagerie vient de s'ouvrir avec votre " + (LOCAL ? "demande" : "commande") + " déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez à " + cfg.email + ".");
       return;
     }
 
@@ -215,14 +256,41 @@
     if (validate(steps.coordonnees)) send();
   });
 
-  /* --- Départ : pack éventuellement déjà choisi depuis la page d'accueil --- */
-  var pre = new URLSearchParams(window.location.search).get("pack");
-  if (pre && PACKS[pre]) {
-    answers.pack = pre;
-    var chosen = steps.pack.querySelector('.choice[data-value="' + pre + '"]');
-    if (chosen) chosen.setAttribute("aria-pressed", "true");
-    show(order()[1], false);
+  /* --- Départ --- */
+  if (LOCAL) {
+    // Textes du dernier écran adaptés au tournage sur place : on rappelle le client
+    document.title = "Parler de mon projet — Bonne id";
+    document.querySelectorAll('a[href="index.html"]').forEach(function (a) { a.href = "entreprises.html"; });
+    var co = steps.coordonnees;
+    co.querySelector("h1").innerHTML = "Comment vous joindre&nbsp;?";
+    co.querySelector(".hint").textContent = "Adrien vous rappelle pour préparer un tournage sur mesure.";
+    document.querySelector('label[for="marque"]').innerHTML = "Votre entreprise <span>(facultatif)</span>";
+    var telField = document.getElementById("tel").closest(".field");
+    telField.setAttribute("data-required", "");
+    telField.querySelector("label").textContent = "Votre téléphone";
+    telField.insertAdjacentHTML("beforeend", '<p class="error">Indiquez un numéro pour qu\'Adrien vous rappelle.</p>');
+    document.getElementById("send").firstChild.textContent = "Envoyer ma demande ";
+    steps.delai.querySelector("h1").innerHTML = "Pour quand aimeriez-vous tourner&nbsp;?";
+    document.getElementById("merci-texte").textContent = "Adrien a bien reçu votre demande. Il vous rappelle pour préparer votre tournage.";
+    var preF = params.get("formule");
+    if (preF && FORMULES[preF]) {
+      answers.formule = preF;
+      var chosenF = steps.formule.querySelector('.choice[data-value="' + preF + '"]');
+      if (chosenF) chosenF.setAttribute("aria-pressed", "true");
+      show("activite", false);
+    } else {
+      show("formule", false);
+    }
   } else {
-    show("pack", false);
+    // Pack éventuellement déjà choisi depuis la page d'accueil
+    var pre = params.get("pack");
+    if (pre && PACKS[pre]) {
+      answers.pack = pre;
+      var chosen = steps.pack.querySelector('.choice[data-value="' + pre + '"]');
+      if (chosen) chosen.setAttribute("aria-pressed", "true");
+      show(order()[1], false);
+    } else {
+      show("pack", false);
+    }
   }
 })();

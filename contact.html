@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commander mes vidéos — Bonne id</title>
 <meta name="description" content="Commandez vos vidéos produit en quelques questions : pack, quantité, format. Prix fixes, expédition aller-retour comprise.">
-<link rel="stylesheet" href="styles.css?v=202612231534">
+<link rel="stylesheet" href="styles.css?v=202612231541">
 </head>
 <body class="contact-page">
 
@@ -112,6 +112,75 @@
       </div>
     </section>
 
+    <section class="step" data-step="formule" hidden>
+      <span class="step-count"></span>
+      <h1>Quelle formule vous tente&nbsp;?</h1>
+      <p class="hint">Ce sont des points de départ&nbsp;: on ajuste ensemble.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-value="demi">
+          <span><strong>Demi-journée</strong><small>4 h de tournage chez vous, 3 vidéos courtes</small></span>
+          <span class="side">390&nbsp;€ HT</span>
+        </button>
+        <button type="button" class="choice" data-value="journee">
+          <span><strong>Journée</strong><small>8 h de tournage, 6 vidéos courtes et une présentation</small></span>
+          <span class="side">690&nbsp;€ HT</span>
+        </button>
+        <button type="button" class="choice" data-value="mensuel">
+          <span><strong>Suivi mensuel</strong><small>Une demi-journée et 4 vidéos chaque mois</small></span>
+          <span class="side">350&nbsp;€ HT / mois</span>
+        </button>
+        <button type="button" class="choice" data-value="conseil">
+          <span><strong>Je ne sais pas encore</strong><small>On en parle et on vous conseille</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="step" data-step="activite" hidden>
+      <span class="step-count"></span>
+      <h1>Quelle est votre activité&nbsp;?</h1>
+      <div class="choices cols-2">
+        <button type="button" class="choice" data-value="Artisan"><span><strong>Artisan</strong><small>Atelier, chantier, savoir-faire</small></span></button>
+        <button type="button" class="choice" data-value="Commerce ou restaurant"><span><strong>Commerce ou restaurant</strong><small>Boutique, produits, équipe</small></span></button>
+        <button type="button" class="choice" data-value="Entreprise, bureaux"><span><strong>Entreprise, bureaux</strong><small>Présentation, équipe, recrutement</small></span></button>
+        <button type="button" class="choice" data-value="Autre"><span><strong>Autre</strong><small>Association, indépendant, événement</small></span></button>
+      </div>
+      <div class="step-actions"><button type="button" class="link-back" data-back>← Retour</button></div>
+    </section>
+
+    <section class="step" data-step="objectif" hidden>
+      <span class="step-count"></span>
+      <h1>À quoi serviront vos vidéos&nbsp;?</h1>
+      <div class="choices">
+        <button type="button" class="choice" data-value="Réseaux sociaux"><span><strong>Mes réseaux sociaux</strong><small>Instagram, Facebook, TikTok, LinkedIn</small></span></button>
+        <button type="button" class="choice" data-value="Publicité"><span><strong>De la publicité</strong><small>Trouver de nouveaux clients près de chez moi</small></span></button>
+        <button type="button" class="choice" data-value="Présentation de l'activité"><span><strong>Présenter mon activité</strong><small>Site web, devis, salons</small></span></button>
+        <button type="button" class="choice" data-value="Recrutement"><span><strong>Recruter</strong><small>Donner envie de rejoindre l'équipe</small></span></button>
+        <button type="button" class="choice" data-value="Un peu de tout"><span><strong>Un peu de tout</strong></span></button>
+      </div>
+      <div class="step-actions"><button type="button" class="link-back" data-back>← Retour</button></div>
+    </section>
+
+    <section class="step" data-step="lieu" hidden>
+      <span class="step-count"></span>
+      <h1>Où se passerait le tournage&nbsp;?</h1>
+      <p class="hint">Le déplacement est compris dans un rayon de 30&nbsp;km autour de Nîmes.</p>
+      <div class="fields">
+        <div class="field" data-required>
+          <label for="ville">Votre ville</label>
+          <input id="ville" name="ville" type="text" autocomplete="address-level2">
+          <p class="error">Indiquez la ville du tournage.</p>
+        </div>
+        <div class="field">
+          <label for="projet">Parlez-nous de votre projet <span>(facultatif)</span></label>
+          <textarea id="projet" name="projet" placeholder="Votre métier, ce que vous aimeriez montrer, un site ou un compte Instagram à regarder…"></textarea>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button type="button" class="link-back" data-back>← Retour</button>
+        <button type="button" class="btn btn-primary" data-next>Continuer <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
     <section class="step" data-step="delai" hidden>
       <span class="step-count"></span>
       <h1>Pour quand en avez-vous besoin&nbsp;?</h1>
@@ -173,7 +242,7 @@
   </form>
 </main>
 
-<script src="config.js?v=202612231534"></script>
-<script src="contact.js?v=202612231534"></script>
+<script src="config.js?v=202612231541"></script>
+<script src="contact.js?v=202612231541"></script>
 </body>
 </html>
