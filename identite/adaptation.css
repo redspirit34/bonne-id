@@ -1,0 +1,77 @@
+/* Bonne id • Ajustements du site par-dessus theme.css (la DA) : sélecteur de mode,
+   accueil à notre titre, mode Artisans, simulateur. À charger après theme.css. */
+
+/* ---------- En-tête : sélecteur E-commerçants / Artisans ---------- */
+.bi-header .wrap { justify-content: flex-start; }
+.mode { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 2px; margin: 0 auto 0 0; }
+.mode a { color: var(--muted); font-size: 14px; font-weight: 650; letter-spacing: -.02em; padding: 7px 12px; border-radius: 6px; }
+.mode a:hover { color: var(--ink); }
+.mode a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.mode-bar { display: none; }
+.bi-menu { position: static; }
+.bi-header { position: sticky; }
+.bi-header .wrap { position: relative; }
+
+/* ---------- Accueil ---------- */
+.bi-hero-dark { background: var(--ink); color: var(--paper); }
+.bi-hero-dark .bi-strip { background: var(--ink); }
+.bi-hero-dark .bi-caption a { color: var(--paper); }
+.bi-txt h1.long { font-size: min(5.1vw, 74px); line-height: 1.06; }
+.bi-action .bi-second { font-weight: 700; text-underline-offset: 5px; }
+.bi-note { margin-top: 20px; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 38em; }
+.bi-hero-dark .bi-note { color: var(--muted-dark); }
+.bi-note a { color: inherit; }
+
+/* ---------- Titres secondaires et chiffres dans la police de titre ---------- */
+.sim-head h3, .sim-kpi b, .proof b, .skills b, .included h3 {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.08;
+}
+.sim-head h3 { font-size: clamp(34px, 4vw, 56px); }
+.included h3 { font-size: clamp(24px, 2.2vw, 30px); }
+.skills b { font-size: 30px; }
+.proof b { font-size: 38px; }
+.sim-kpi b { font-size: clamp(34px, 3.8vw, 52px); }
+.sim-kpi-main b { font-size: clamp(40px, 4.6vw, 64px); }
+.sim-label b { color: var(--rose); }
+.sim-range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--rose) var(--fill, 20%), var(--line-dark) var(--fill, 20%)); }
+.sim-range::-moz-range-progress { background: var(--rose); }
+.sim-range::-webkit-slider-thumb { background: var(--rose); box-shadow: 0 0 0 2px var(--rose); }
+.sim-range::-moz-range-thumb { background: var(--rose); box-shadow: 0 0 0 2px var(--rose); }
+.sim-foot p a { color: var(--muted-dark); }
+.target h3, .steps h3 { letter-spacing: -.03em; }
+.target-format { border-top-color: var(--line); }
+.pack-badge { border-radius: 6px; font: 400 13px/1.35 var(--mono); letter-spacing: .055em; text-transform: uppercase; background: var(--rose); }
+.discount .when { border-radius: 6px; }
+.malt blockquote { color: var(--muted-dark); }
+.skills li { color: var(--muted-dark); }
+
+/* ---------- Mode Artisans : prune et rose (le rose est la couleur « services » de la DA) ---------- */
+body.local { --accent: #FFBCCD; --accent-dark: #C92E19; }
+body.local .btn-primary:hover { background: #FF5637; }
+body.local .steps li:before { color: var(--ink); }
+body.local .progress i { background: var(--ink); }
+body.local .choice[aria-pressed="true"] { background: var(--rose); }
+body.local .bi-eye::before, body.local .tag::before, body.local .step-count::before { background: #FF5637; }
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 960px) {
+  .header .mode { display: none; }
+  .mode-bar { display: flex; justify-content: center; padding: 10px var(--edge); border-bottom: 1px solid var(--line); background: var(--paper); }
+  .mode-bar .mode { display: inline-flex; margin: 0; }
+  .bi-txt h1.long { font-size: min(8vw, 60px); }
+}
+@media (max-width: 800px) {
+  .bi-txt h1.long { font-size: min(11vw, 72px); }
+}
+@media (max-width: 640px) {
+  .header .wrap { flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; row-gap: 0; }
+  .mode-bar .mode { width: 100%; }
+  .mode-bar .mode a { flex: 1; text-align: center; }
+  .skills b { font-size: 26px; }
+}
+
+/* ---------- Retouches après contrôle visuel ---------- */
+.bi-ribbon { color: var(--ink); }
+/* Les formules du mode Artisans n'ont pas d'illustration : elles restent en colonne à toutes les largeurs */
+body.local .pack { display: flex; }
+body.local .pack-badge { margin-bottom: 16px; }
