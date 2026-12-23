@@ -174,7 +174,9 @@ p { margin: 0; }
 @keyframes simdraw { to { stroke-dashoffset: 0; } }
 @keyframes simfade { to { opacity: 1; } }
 .sim-foot { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-.sim-foot p { max-width: 36em; font-size: 14px; line-height: 1.5; color: var(--muted-dark); }
+.sim-foot p { max-width: 44em; font-size: 14px; line-height: 1.5; color: var(--muted-dark); }
+.sim-foot p a { color: #d9d6cd; }
+.source { margin-top: 16px; font-size: 13.5px; color: var(--muted); max-width: 56em; }
 
 /* ---------- Étapes ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
