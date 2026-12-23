@@ -260,6 +260,7 @@
   if (LOCAL) {
     // Textes du dernier écran adaptés au tournage sur place : on rappelle le client
     document.title = "Parler de mon projet — Bonne id";
+    document.body.classList.add("local");
     document.querySelectorAll('a[href="index.html"]').forEach(function (a) { a.href = "entreprises.html"; });
     var co = steps.coordonnees;
     co.querySelector("h1").innerHTML = "Comment vous joindre&nbsp;?";
