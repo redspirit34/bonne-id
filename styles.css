@@ -126,6 +126,13 @@ p { margin: 0; }
   letter-spacing: .08em; text-transform: uppercase; padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
 }
 
+/* ---------- Pour qui ---------- */
+.targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.target { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 28px; }
+.target-tag { display: inline-block; background: var(--ink); color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.target h3 { font-size: 21px; margin-top: 16px; }
+.target p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+
 /* ---------- Étapes ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
 .step-ico { position: absolute; top: 22px; right: 22px; width: 46px; height: 46px; }
@@ -284,7 +291,7 @@ p { margin: 0; }
   .works { grid-template-columns: 1fr 1fr; }
   .work-tall { grid-column: auto; grid-row: auto; }
   .steps, .proofs { grid-template-columns: 1fr 1fr; }
-  .packs { grid-template-columns: 1fr; }
+  .packs, .targets { grid-template-columns: 1fr; }
   .pack-desc { min-height: 0; }
   .included { grid-template-columns: 1fr; gap: 30px; }
 }

@@ -77,14 +77,14 @@
       ["Format", f ? f.nom + ", en 4K" : "—"],
       ["Délai souhaité", answers.delai || "—"]
     ];
-    var html = "<h2>Votre demande</h2><dl>" + rows.map(function (r) {
+    var html = "<h2>Votre commande</h2><dl>" + rows.map(function (r) {
       return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
     }).join("") + "</dl>";
     if (e) {
-      html += '<div class="total"><span>Estimation</span><b>' + (e.exact ? "" : "dès ") + euros(e.total) + " HT</b></div>" +
-        '<p class="fine">Expédition aller-retour du produit comprise. Rien à payer maintenant.</p>';
+      html += '<div class="total"><span>Prix</span><b>' + (e.exact ? "" : "dès ") + euros(e.total) + " HT</b></div>" +
+        '<p class="fine">Expédition aller-retour du produit comprise. Vous payez en ligne après confirmation.</p>';
     } else {
-      html += '<p class="fine">On vous conseille le pack adapté et on vous envoie un devis. Rien à payer maintenant.</p>';
+      html += '<p class="fine">On vous conseille le pack adapté avant tout paiement.</p>';
     }
     document.getElementById("recap").innerHTML = html;
   }
@@ -107,13 +107,13 @@
     var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format], e = estimate();
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var lines = [
-      "Nouvelle demande depuis le site Bonne id",
+      "Nouvelle commande depuis le site Bonne id",
       "",
       "Pack : " + pack.nom,
       "Quantité : " + q.nom,
       "Format : " + f.nom,
       "Délai souhaité : " + answers.delai,
-      "Estimation : " + (e ? (e.exact ? "" : "dès ") + euros(e.total) + " HT" : "à définir"),
+      "Prix : " + (e ? (e.exact ? "" : "dès ") + euros(e.total) + " HT" : "à définir"),
       "",
       "Produit / boutique : " + v("site"),
       "Précisions : " + (v("details") || "—"),
@@ -139,7 +139,7 @@
     warn.hidden = true;
     if (document.getElementById("societe2").value) return; // robot
     var text = summaryText();
-    var sujet = "Demande de vidéos — " + (document.getElementById("marque").value.trim() || document.getElementById("prenom").value.trim());
+    var sujet = "Commande de vidéos — " + (document.getElementById("marque").value.trim() || document.getElementById("prenom").value.trim());
 
     if (cfg.formEndpoint) {
       btn.disabled = true;
@@ -159,7 +159,7 @@
 
     if (cfg.email) {
       window.location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(text);
-      finish("Plus qu'un clic&nbsp;!", "Votre messagerie vient de s'ouvrir avec votre demande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez à " + cfg.email + ".");
+      finish("Plus qu'un clic&nbsp;!", "Votre messagerie vient de s'ouvrir avec votre commande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez à " + cfg.email + ".");
       return;
     }
 
