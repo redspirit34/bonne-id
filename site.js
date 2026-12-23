@@ -19,6 +19,31 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* --- Calcul de rentabilité : en combien de ventes la vidéo est remboursée --- */
+  var marge = document.getElementById("marge");
+  if (marge) {
+    var packs = document.querySelectorAll(".roi-pack");
+    var calc = function () {
+      var pack = document.querySelector('.roi-pack[aria-pressed="true"]');
+      var prix = Number(pack.dataset.prix);
+      var m = parseFloat(String(marge.value).replace(",", "."));
+      var n = document.getElementById("roi-n"), unit = document.getElementById("roi-unit"), text = document.getElementById("roi-text");
+      if (!(m > 0)) { n.textContent = "?"; unit.textContent = "ventes"; text.textContent = "Indiquez votre marge sur une vente."; return; }
+      var ventes = Math.ceil(prix / m);
+      n.textContent = ventes;
+      unit.textContent = ventes > 1 ? "ventes" : "vente";
+      text.textContent = "Votre vidéo " + pack.dataset.nom + " à " + prix + "\u00a0€ HT est remboursée dès la " + ventes + (ventes > 1 ? "e" : "re") + " vente. Chaque vente qu'elle vous apporte ensuite, c'est de la marge.";
+    };
+    packs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        packs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        calc();
+      });
+    });
+    marge.addEventListener("input", calc);
+    calc();
+  }
+
   /* --- Vidéos : elles tournent sans le son quand elles sont à l'écran,
          et se lancent avec le son au clic. --- */
   var videos = document.querySelectorAll(".video[data-yt], .video[data-vimeo]");

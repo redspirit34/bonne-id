@@ -133,6 +133,26 @@ p { margin: 0; }
 .target h3 { font-size: 21px; margin-top: 16px; }
 .target p { margin-top: 8px; color: var(--muted); font-size: 16px; }
 
+.target-format { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14.5px !important; font-weight: 700; color: var(--ink) !important; }
+
+/* ---------- Calcul de rentabilité ---------- */
+.roi { margin-top: 22px; background: var(--accent); border-radius: 24px; padding: 34px 32px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: center; }
+.roi h3 { font-size: clamp(24px, 3vw, 32px); }
+.roi-left > p { margin-top: 10px; max-width: 30em; }
+.roi-packs { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.roi-pack { background: transparent; border: 2px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.roi-pack[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.roi label { display: block; margin-top: 20px; font-size: 15px; font-weight: 700; }
+.roi-input { margin-top: 8px; display: inline-flex; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 0 16px 0 0; }
+.roi-input input { width: 120px; border: 0; background: transparent; font: inherit; font-size: 22px; font-weight: 800; padding: 12px 6px 12px 16px; outline: none; -moz-appearance: textfield; }
+.roi-input input::-webkit-outer-spin-button, .roi-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.roi-input:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.roi-input span { font-size: 22px; font-weight: 800; }
+.roi-result { background: var(--ink); color: #fff; border-radius: 20px; padding: 28px 26px; text-align: center; }
+.roi-result span { display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-dark); }
+.roi-result b { display: block; font-size: 84px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent); margin: 6px 0 2px; }
+.roi-result p { margin-top: 16px; font-size: 15.5px; color: #d9d6cd; }
+
 /* ---------- Étapes ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
 .step-ico { position: absolute; top: 22px; right: 22px; width: 46px; height: 46px; }
@@ -294,6 +314,7 @@ p { margin: 0; }
   .packs, .targets { grid-template-columns: 1fr; }
   .pack-desc { min-height: 0; }
   .included { grid-template-columns: 1fr; gap: 30px; }
+  .roi { grid-template-columns: 1fr; gap: 26px; padding: 28px 24px; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }

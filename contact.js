@@ -18,7 +18,8 @@
   var FORMATS = {
     vertical: { nom: "Vertical", supplement: 0 },
     large: { nom: "Large", supplement: 0 },
-    deux: { nom: "Vertical et large", supplement: 39 }
+    carre: { nom: "Carré", supplement: 0 },
+    trois: { nom: "Vertical, carré et large", supplement: 39 }
   };
 
   var ORDER = ["pack", "quantite", "format", "produit", "delai", "coordonnees"];
