@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonne id — Vendez plus avec la vidéo : pubs Meta et fiches Amazon, dès 149 € HT</title>
 <meta name="description" content="Petite boutique en ligne ou vendeur Amazon : commandez, postez votre produit, recevez vos vidéos prêtes à diffuser. Prix fixes dès 149 € HT, tournage et montage par un monteur professionnel, expédition aller-retour comprise.">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=202612231519">
 </head>
 <body>
 
@@ -283,36 +283,45 @@
           <p class="note">La remise s'applique à toute la commande, packs mélangés ou non.</p>
         </div>
       </div>
-      <div class="roi" id="rentabilite">
-        <div class="roi-left">
+      <div class="sim" id="rentabilite">
+        <div class="sim-head">
+          <span class="tag">Simulateur</span>
           <h3>Combien une vidéo peut vous rapporter&nbsp;?</h3>
-          <p>Entrez vos chiffres. Le simulateur montre à partir de quand la vidéo est remboursée, et ce qu'elle vous rapporte ensuite.</p>
-          <div class="roi-packs" role="group" aria-label="Pack">
-            <button type="button" class="roi-pack" data-nom="Packshot" data-prix="149" aria-pressed="true">Packshot</button>
-            <button type="button" class="roi-pack" data-nom="Situation" data-prix="249" aria-pressed="false">Situation</button>
-            <button type="button" class="roi-pack" data-nom="Situation + figurant" data-prix="399" aria-pressed="false">Situation + figurant</button>
-          </div>
-          <div class="roi-fields">
-            <div>
-              <label for="marge">Votre marge sur une vente</label>
-              <div class="roi-input"><input id="marge" type="number" inputmode="decimal" min="1" step="1" value="20"><span>€</span></div>
-            </div>
-            <div>
-              <label for="ventes">Vos ventes par mois aujourd'hui</label>
-              <div class="roi-input"><input id="ventes" type="number" inputmode="numeric" min="1" step="1" value="100"><span>ventes</span></div>
-            </div>
-          </div>
-          <label for="hausse">Hausse de vos ventes avec la vidéo&nbsp;: <b id="hausse-val">10&nbsp;%</b></label>
-          <input id="hausse" class="roi-range" type="range" min="1" max="50" step="1" value="10">
-          <p class="roi-note">Simulation faite à partir de vos chiffres et de la hausse que vous choisissez. La hausse réelle dépend de votre produit et de la diffusion de la vidéo.</p>
+          <p>Entrez vos chiffres et regardez la courbe&nbsp;: à partir de quand la vidéo est remboursée, et tout ce qu'elle rapporte ensuite.</p>
         </div>
-        <div class="roi-result">
-          <div class="roi-kpis">
-            <div><span>Remboursée en</span><b id="k-ventes">8</b><small>ventes<br><em id="k-delai"></em></small></div>
-            <div><span>Gain en plus par mois</span><b id="k-mois"></b><small id="k-plus"></small></div>
-            <div><span>Gain net sur un an</span><b id="k-an"></b><small>prix de la vidéo déduit</small></div>
+        <div class="sim-controls">
+          <div class="sim-field">
+            <span class="sim-label">Votre pack</span>
+            <div class="sim-packs" role="group" aria-label="Pack">
+              <button type="button" class="sim-pack" data-prix="149" aria-pressed="true">Packshot</button>
+              <button type="button" class="sim-pack" data-prix="249" aria-pressed="false">Situation</button>
+              <button type="button" class="sim-pack" data-prix="399" aria-pressed="false">+ figurant</button>
+            </div>
           </div>
-          <svg id="roi-chart" viewBox="0 0 520 250" role="img" aria-label="Courbe du gain cumulé sur douze mois, prix de la vidéo déduit"></svg>
+          <div class="sim-field">
+            <label class="sim-label" for="marge">Votre marge sur une vente</label>
+            <div class="sim-input"><input id="marge" type="number" inputmode="decimal" min="1" step="1" value="20"><span>€</span></div>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label" for="ventes">Vos ventes par mois</label>
+            <div class="sim-input"><input id="ventes" type="number" inputmode="numeric" min="1" step="1" value="100"><span>ventes</span></div>
+          </div>
+          <div class="sim-field">
+            <label class="sim-label" for="hausse">Hausse de vos ventes <b id="hausse-val">+10&nbsp;%</b></label>
+            <input id="hausse" class="sim-range" type="range" min="1" max="50" step="1" value="10">
+          </div>
+        </div>
+        <div class="sim-kpis">
+          <div class="sim-kpi"><span>Vidéo remboursée en</span><b><i id="k-ventes">8</i> ventes</b><small id="k-delai"></small></div>
+          <div class="sim-kpi"><span>Gain en plus chaque mois</span><b id="k-mois"></b><small id="k-plus"></small></div>
+          <div class="sim-kpi sim-kpi-main"><span>Gain net sur un an</span><b id="k-an"></b><small>prix de la vidéo déjà déduit</small></div>
+        </div>
+        <div class="sim-chart">
+          <svg id="roi-chart" viewBox="0 0 900 380" role="img" aria-label="Courbe du gain cumulé sur douze mois, prix de la vidéo déduit"></svg>
+        </div>
+        <div class="sim-foot">
+          <p>Simulation faite à partir de vos chiffres et de la hausse que vous choisissez. La hausse réelle dépend de votre produit et de la diffusion de la vidéo.</p>
+          <a class="btn btn-primary" href="contact.html">Commander mes vidéos <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -442,7 +451,7 @@
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="site.js"></script>
+<script src="config.js?v=202612231519"></script>
+<script src="site.js?v=202612231519"></script>
 </body>
 </html>

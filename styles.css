@@ -136,30 +136,45 @@ p { margin: 0; }
 .target-format { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14.5px !important; font-weight: 700; color: var(--ink) !important; }
 
 /* ---------- Simulateur de rentabilité ---------- */
-.roi { margin-top: 22px; background: var(--accent); border-radius: 24px; padding: 34px 32px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: center; }
-.roi h3 { font-size: clamp(24px, 3vw, 32px); }
-.roi-left > p { margin-top: 10px; }
-.roi-packs { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-.roi-pack { background: transparent; border: 2px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-.roi-pack[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.roi-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-.roi label { display: block; margin-top: 20px; font-size: 15px; font-weight: 700; }
-.roi label b { font-size: 18px; font-weight: 800; }
-.roi-input { margin-top: 8px; display: flex; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 0 14px 0 0; }
-.roi-input input { width: 100%; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 22px; font-weight: 800; padding: 11px 6px 11px 14px; outline: none; -moz-appearance: textfield; }
-.roi-input input::-webkit-outer-spin-button, .roi-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.roi-input:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
-.roi-input span { font-size: 16px; font-weight: 800; }
-.roi-range { width: 100%; margin-top: 12px; accent-color: var(--ink); height: 28px; cursor: pointer; }
-.roi-left > p.roi-note { margin-top: 12px; font-size: 13.5px; line-height: 1.45; opacity: .8; }
-.roi-result { background: var(--ink); color: #fff; border-radius: 20px; padding: 24px 22px 16px; }
-.roi-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.roi-kpis span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-dark); min-height: 2.6em; }
-.roi-kpis b { display: block; font-size: clamp(26px, 3vw, 36px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap; }
-.roi-kpis small { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: #d9d6cd; }
-.roi-kpis em { font-style: normal; color: var(--muted-dark); }
-#roi-chart { display: block; width: 100%; height: auto; margin-top: 18px; }
+.sim { margin-top: 22px; background: var(--ink); color: #fff; border-radius: 28px; padding: 40px 36px 32px; }
+.sim-head { max-width: 640px; }
+.sim-head h3 { font-size: clamp(26px, 3.4vw, 38px); }
+.sim-head p { margin-top: 12px; color: var(--muted-dark); font-size: 18px; }
+.sim-controls { margin-top: 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 18px; align-items: end; }
+.sim-label { display: block; font-size: 14px; font-weight: 700; color: #d9d6cd; margin-bottom: 9px; }
+.sim-label b { float: right; color: var(--accent); font-size: 18px; font-weight: 800; line-height: 1; }
+.sim-packs { display: flex; background: var(--ink-2); border: 2px solid var(--line-dark); border-radius: 14px; padding: 4px; gap: 4px; height: 54px; }
+.sim-pack { flex: 1; background: transparent; border: 0; color: #d9d6cd; border-radius: 10px; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 0 8px; }
+.sim-pack[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+.sim-input { display: flex; align-items: center; background: var(--ink-2); border: 2px solid var(--line-dark); border-radius: 14px; padding: 0 14px 0 0; height: 54px; }
+.sim-input:focus-within { border-color: var(--accent); }
+.sim-input input { width: 100%; min-width: 0; border: 0; background: transparent; color: #fff; font: inherit; font-size: 22px; font-weight: 800; padding: 0 6px 0 14px; outline: none; -moz-appearance: textfield; }
+.sim-input input::-webkit-outer-spin-button, .sim-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sim-input span { font-size: 15px; font-weight: 700; color: var(--muted-dark); }
+.sim-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 54px; background: transparent; cursor: pointer; margin: 0; }
+.sim-range::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(to right, var(--accent) var(--fill, 20%), var(--line-dark) var(--fill, 20%)); }
+.sim-range::-moz-range-track { height: 10px; border-radius: 99px; background: var(--line-dark); }
+.sim-range::-moz-range-progress { height: 10px; border-radius: 99px; background: var(--accent); }
+.sim-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: var(--accent); border: 4px solid var(--ink); box-shadow: 0 0 0 2px var(--accent); }
+.sim-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 4px solid var(--ink); box-shadow: 0 0 0 2px var(--accent); }
+.sim-kpis { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 16px; }
+.sim-kpi { background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 20px; padding: 22px 24px; }
+.sim-kpi span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted-dark); }
+.sim-kpi b { display: block; margin-top: 10px; font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1; letter-spacing: -0.035em; color: #fff; white-space: nowrap; }
+.sim-kpi b i { font-style: normal; }
+.sim-kpi small { display: block; margin-top: 10px; font-size: 14.5px; color: #d9d6cd; }
+.sim-kpi-main { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.sim-kpi-main span, .sim-kpi-main small { color: var(--ink); }
+.sim-kpi-main b { color: var(--ink); font-size: clamp(36px, 4.4vw, 56px); }
+.sim-chart { margin-top: 16px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 20px; padding: 14px 10px 6px; }
+#roi-chart { display: block; width: 100%; height: auto; }
 #roi-chart text { font-family: var(--font); }
+.sim-line.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: simdraw 1.5s cubic-bezier(.3, .7, .2, 1) forwards; }
+.sim-fade.draw { opacity: 0; animation: simfade .7s ease 1s forwards; }
+@keyframes simdraw { to { stroke-dashoffset: 0; } }
+@keyframes simfade { to { opacity: 1; } }
+.sim-foot { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.sim-foot p { max-width: 36em; font-size: 14px; line-height: 1.5; color: var(--muted-dark); }
 
 /* ---------- Étapes ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
@@ -326,7 +341,10 @@ p { margin: 0; }
   .packs, .targets { grid-template-columns: 1fr; }
   .pack-desc { min-height: 0; }
   .included { grid-template-columns: 1fr; gap: 30px; }
-  .roi { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
+  .sim { padding: 32px 24px 26px; }
+  .sim-controls { grid-template-columns: 1fr 1fr; }
+  .sim-kpis { grid-template-columns: 1fr 1fr; }
+  .sim-kpi-main { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -334,8 +352,9 @@ p { margin: 0; }
   .hero { padding: 52px 0 64px; }
   .section { padding: 64px 0; }
   .steps, .proofs, .skills { grid-template-columns: 1fr; }
-  .roi-kpis { grid-template-columns: 1fr; gap: 16px; }
-  .roi-kpis span { min-height: 0; margin-bottom: 4px; }
+  .sim { padding: 26px 16px 22px; border-radius: 22px; }
+  .sim-controls, .sim-kpis { grid-template-columns: 1fr; }
+  .sim-chart { padding: 8px 2px 2px; }
   .works { grid-template-columns: 1fr; }
   .work-tall { max-width: 300px; width: 100%; margin: 0 auto; }
   .included .checks { grid-template-columns: 1fr; }
