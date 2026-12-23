@@ -198,6 +198,9 @@ p { margin: 0; }
 .note { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
 
 /* ---------- Arguments ---------- */
+.skills { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.skills li { border-left: 4px solid var(--accent); padding: 4px 0 4px 18px; color: #d9d6cd; font-size: 16.5px; }
+.skills b { display: block; color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
 .proofs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .proof { border: 1px solid var(--line-dark); background: var(--ink-2); border-radius: var(--radius); padding: 26px 24px; }
 .proof b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1.05; }
@@ -322,7 +325,7 @@ p { margin: 0; }
   .nav a:not(.btn) { display: none; }
   .hero { padding: 52px 0 64px; }
   .section { padding: 64px 0; }
-  .steps, .proofs { grid-template-columns: 1fr; }
+  .steps, .proofs, .skills { grid-template-columns: 1fr; }
   .works { grid-template-columns: 1fr; }
   .work-tall { max-width: 300px; width: 100%; margin: 0 auto; }
   .included .checks { grid-template-columns: 1fr; }
