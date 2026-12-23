@@ -48,7 +48,7 @@
       var delai = seuil === Infinity ? "" : seuil < 1 ? Math.max(1, Math.round(seuil * 30)) + " jours" : dec(seuil) + " mois";
 
       el("hausse").style.setProperty("--fill", ((hausse - 1) / 49 * 100) + "%");
-      el("hausse-val").textContent = "+" + hausse + "\u00a0%";
+      el("hausse-val").textContent = "+" + dec(hausse) + "\u00a0%";
       el("k-ventes").textContent = marge > 0 ? Math.ceil(cout / marge) : "?";
       el("k-delai").textContent = delai ? "soit au bout d'environ " + delai : "indiquez vos chiffres";
       el("k-mois").textContent = "+" + euro(gain);
@@ -126,7 +126,12 @@
         simulate(false);
       });
     });
-    ["marge", "ventes", "hausse"].forEach(function (id) { el(id).addEventListener("input", function () { simulate(false); }); });
+    ["marge", "ventes"].forEach(function (id) { el(id).addEventListener("input", function () { simulate(false); }); });
+    // Le curseur part de 21,8 % (moyenne Amazon) ; dès qu'on le déplace, il avance par pourcentages entiers
+    el("hausse").addEventListener("input", function () {
+      this.value = Math.round(Number(this.value));
+      simulate(false);
+    });
     simulate(false);
 
     // La courbe se dessine la première fois qu'elle arrive à l'écran
