@@ -1,0 +1,213 @@
+/* Page de contact : une question par écran, puis envoi de la demande. */
+(function () {
+  var cfg = window.BONNE_ID || {};
+
+  var PACKS = {
+    packshot: { nom: "Packshot", prix: 149 },
+    situation: { nom: "Situation", prix: 249 },
+    acteur: { nom: "Situation + acteur", prix: 399 },
+    conseil: { nom: "À définir ensemble", prix: null }
+  };
+  var QUANTITES = {
+    "1": { nom: "1 vidéo", n: 1, remise: 0, exact: true },
+    "2": { nom: "2 vidéos", n: 2, remise: 0, exact: true },
+    "3-4": { nom: "3 ou 4 vidéos", n: 3, remise: 0.10, exact: false },
+    "5-9": { nom: "5 à 9 vidéos", n: 5, remise: 0.15, exact: false },
+    "10+": { nom: "10 vidéos et plus", n: 10, remise: 0.20, exact: false }
+  };
+  var FORMATS = {
+    vertical: { nom: "Vertical", supplement: 0 },
+    large: { nom: "Large", supplement: 0 },
+    deux: { nom: "Vertical et large", supplement: 39 }
+  };
+
+  var ORDER = ["pack", "quantite", "format", "produit", "delai", "coordonnees"];
+  var answers = {};
+  var form = document.getElementById("form");
+  var bar = document.getElementById("bar");
+  var progress = document.querySelector(".progress");
+  var steps = {};
+  document.querySelectorAll(".step").forEach(function (s) { steps[s.dataset.step] = s; });
+  var current = "pack";
+
+  function euros(v) {
+    return v.toLocaleString("fr-FR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + "\u00a0€";
+  }
+
+  function show(name, focusFirst) {
+    Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
+    current = name;
+    var i = ORDER.indexOf(name);
+    var pct = name === "merci" ? 100 : Math.round((i / ORDER.length) * 100);
+    bar.style.width = pct + "%";
+    progress.setAttribute("aria-valuenow", pct);
+    var count = steps[name].querySelector(".step-count");
+    if (count) count.textContent = "Question " + (i + 1) + " sur " + ORDER.length;
+    if (name === "coordonnees") renderRecap();
+    window.scrollTo(0, 0);
+    if (focusFirst !== false) {
+      var target = steps[name].querySelector("input, textarea") || steps[name].querySelector("h1");
+      if (target && target.tagName === "H1") target.setAttribute("tabindex", "-1");
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function next() {
+    var i = ORDER.indexOf(current);
+    if (i < ORDER.length - 1) show(ORDER[i + 1]);
+  }
+  function back() {
+    var i = ORDER.indexOf(current);
+    if (i > 0) show(ORDER[i - 1]);
+  }
+
+  function estimate() {
+    var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format];
+    if (!pack || !q || !f || pack.prix === null) return null;
+    var total = q.n * (pack.prix + f.supplement) * (1 - q.remise);
+    return { total: Math.round(total * 100) / 100, exact: q.exact, remise: q.remise };
+  }
+
+  function renderRecap() {
+    var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format];
+    var e = estimate();
+    var rows = [
+      ["Pack", pack ? pack.nom : "—"],
+      ["Quantité", q ? q.nom + (q.remise ? " (−" + Math.round(q.remise * 100) + "\u00a0%)" : "") : "—"],
+      ["Format", f ? f.nom + ", en 4K" : "—"],
+      ["Délai souhaité", answers.delai || "—"]
+    ];
+    var html = "<h2>Votre demande</h2><dl>" + rows.map(function (r) {
+      return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
+    }).join("") + "</dl>";
+    if (e) {
+      html += '<div class="total"><span>Estimation</span><b>' + (e.exact ? "" : "dès ") + euros(e.total) + " HT</b></div>" +
+        '<p class="fine">Expédition aller-retour du produit comprise. Rien à payer maintenant.</p>';
+    } else {
+      html += '<p class="fine">On vous conseille le pack adapté et on vous envoie un devis. Rien à payer maintenant.</p>';
+    }
+    document.getElementById("recap").innerHTML = html;
+  }
+
+  function validate(step) {
+    var ok = true, first = null;
+    step.querySelectorAll(".field[data-required]").forEach(function (field) {
+      var input = field.querySelector("input, textarea");
+      var value = input.value.trim();
+      var valid = value.length > 1;
+      if (valid && field.dataset.type === "email") valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      field.classList.toggle("invalid", !valid);
+      if (!valid) { ok = false; first = first || input; }
+    });
+    if (first) first.focus();
+    return ok;
+  }
+
+  function summaryText() {
+    var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format], e = estimate();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var lines = [
+      "Nouvelle demande depuis le site Bonne id",
+      "",
+      "Pack : " + pack.nom,
+      "Quantité : " + q.nom,
+      "Format : " + f.nom,
+      "Délai souhaité : " + answers.delai,
+      "Estimation : " + (e ? (e.exact ? "" : "dès ") + euros(e.total) + " HT" : "à définir"),
+      "",
+      "Produit / boutique : " + v("site"),
+      "Précisions : " + (v("details") || "—"),
+      "",
+      "Prénom : " + v("prenom"),
+      "Marque : " + (v("marque") || "—"),
+      "E-mail : " + v("email"),
+      "Téléphone : " + (v("tel") || "—")
+    ];
+    return lines.join("\n");
+  }
+
+  function finish(title, text) {
+    if (title) document.getElementById("merci-titre").innerHTML = title;
+    if (text) document.getElementById("merci-texte").textContent = text;
+    show("merci", false);
+    document.getElementById("merci-titre").focus({ preventScroll: true });
+  }
+
+  function send() {
+    var warn = document.getElementById("warn");
+    var btn = document.getElementById("send");
+    warn.hidden = true;
+    if (document.getElementById("societe2").value) return; // robot
+    var text = summaryText();
+    var sujet = "Demande de vidéos — " + (document.getElementById("marque").value.trim() || document.getElementById("prenom").value.trim());
+
+    if (cfg.formEndpoint) {
+      btn.disabled = true;
+      var data = new FormData();
+      data.append("subject", sujet);
+      data.append("email", document.getElementById("email").value.trim());
+      data.append("message", text);
+      fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
+        .catch(function () {
+          btn.disabled = false;
+          warn.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez" + (cfg.email ? ", ou écrivez directement à " + cfg.email + "." : ".");
+          warn.hidden = false;
+        });
+      return;
+    }
+
+    if (cfg.email) {
+      window.location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(text);
+      finish("Plus qu'un clic&nbsp;!", "Votre messagerie vient de s'ouvrir avec votre demande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez à " + cfg.email + ".");
+      return;
+    }
+
+    warn.textContent = "L'envoi n'est pas encore branché : renseignez l'adresse e-mail dans le fichier config.js.";
+    warn.hidden = false;
+  }
+
+  /* --- Événements --- */
+  document.querySelectorAll(".choices").forEach(function (group) {
+    var step = group.closest(".step").dataset.step;
+    group.addEventListener("click", function (ev) {
+      var btn = ev.target.closest(".choice");
+      if (!btn) return;
+      group.querySelectorAll(".choice").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      answers[step] = btn.dataset.value;
+      setTimeout(next, 160);
+    });
+  });
+
+  document.querySelectorAll("[data-back]").forEach(function (b) { b.addEventListener("click", back); });
+  document.querySelectorAll("[data-next]").forEach(function (b) {
+    b.addEventListener("click", function () { if (validate(steps[current])) next(); });
+  });
+
+  form.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && ev.target.tagName === "INPUT" && current !== "coordonnees") {
+      ev.preventDefault();
+      if (validate(steps[current])) next();
+    }
+  });
+  form.addEventListener("input", function (ev) {
+    var field = ev.target.closest(".field.invalid");
+    if (field) field.classList.remove("invalid");
+  });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (current !== "coordonnees") return;
+    if (validate(steps.coordonnees)) send();
+  });
+
+  /* --- Départ : pack éventuellement déjà choisi depuis la page d'accueil --- */
+  var pre = new URLSearchParams(window.location.search).get("pack");
+  if (pre && PACKS[pre]) {
+    answers.pack = pre;
+    var chosen = steps.pack.querySelector('.choice[data-value="' + pre + '"]');
+    if (chosen) chosen.setAttribute("aria-pressed", "true");
+    show("quantite", false);
+  } else {
+    show("pack", false);
+  }
+})();

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démarrer mon projet — Bonne id</title>
+<meta name="description" content="Quelques questions simples pour lancer vos vidéos publicitaires avec Bonne id.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="contact-page">
+
+<div class="contact-top">
+  <a class="logo" href="index.html" aria-label="Bonne id, accueil">Bonne <span>id</span></a>
+  <a class="back" href="index.html">Retour au site</a>
+</div>
+<div class="progress" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+
+<main class="funnel">
+  <form id="form" novalidate>
+
+    <section class="step" data-step="pack">
+      <span class="step-count"></span>
+      <h1>Quel type de vidéo vous faut-il&nbsp;?</h1>
+      <p class="hint">Chaque vidéo est livrée avec trois accroches différentes.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-value="packshot">
+          <span><strong>Packshot</strong><small>Le produit seul sur fond propre, mouvements et gros plans</small></span>
+          <span class="side">149&nbsp;€ HT</span>
+        </button>
+        <button type="button" class="choice" data-value="situation">
+          <span><strong>Situation</strong><small>Le produit dans un vrai décor, en usage, sans personne</small></span>
+          <span class="side">249&nbsp;€ HT</span>
+        </button>
+        <button type="button" class="choice" data-value="acteur">
+          <span><strong>Situation + acteur</strong><small>Le produit utilisé par un figurant ou un acteur</small></span>
+          <span class="side">399&nbsp;€ HT</span>
+        </button>
+        <button type="button" class="choice" data-value="conseil">
+          <span><strong>Je ne sais pas encore</strong><small>On vous conseille selon votre produit</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="step" data-step="quantite" hidden>
+      <span class="step-count"></span>
+      <h1>Combien de vidéos&nbsp;?</h1>
+      <p class="hint">À partir de trois vidéos, le prix baisse sur toute la commande.</p>
+      <div class="choices cols-2">
+        <button type="button" class="choice" data-value="1"><span><strong>1 vidéo</strong></span></button>
+        <button type="button" class="choice" data-value="2"><span><strong>2 vidéos</strong></span></button>
+        <button type="button" class="choice" data-value="3-4"><span><strong>3 ou 4 vidéos</strong></span><span class="side">−10&nbsp;%</span></button>
+        <button type="button" class="choice" data-value="5-9"><span><strong>5 à 9 vidéos</strong></span><span class="side">−15&nbsp;%</span></button>
+        <button type="button" class="choice" data-value="10+"><span><strong>10 vidéos et plus</strong></span><span class="side">−20&nbsp;%</span></button>
+      </div>
+      <div class="step-actions"><button type="button" class="link-back" data-back>← Retour</button></div>
+    </section>
+
+    <section class="step" data-step="format" hidden>
+      <span class="step-count"></span>
+      <h1>Dans quel format&nbsp;?</h1>
+      <p class="hint">Toutes les vidéos sont livrées en 4K.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-value="vertical">
+          <span><strong>Vertical</strong><small>Reels, TikTok, Stories, Shorts</small></span>
+        </button>
+        <button type="button" class="choice" data-value="large">
+          <span><strong>Large</strong><small>YouTube, site web, fiche produit</small></span>
+        </button>
+        <button type="button" class="choice" data-value="deux">
+          <span><strong>Les deux</strong><small>Chaque vidéo livrée en vertical et en large</small></span>
+          <span class="side">+39&nbsp;€ HT / vidéo</span>
+        </button>
+      </div>
+      <div class="step-actions"><button type="button" class="link-back" data-back>← Retour</button></div>
+    </section>
+
+    <section class="step" data-step="produit" hidden>
+      <span class="step-count"></span>
+      <h1>Parlez-nous de votre produit</h1>
+      <p class="hint">Un lien suffit. On regarde votre boutique avant de vous répondre.</p>
+      <div class="fields">
+        <div class="field" data-required>
+          <label for="site">Lien de votre boutique ou du produit</label>
+          <input id="site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="www.votremarque.fr">
+          <p class="error">Indiquez le lien de votre boutique ou le nom du produit.</p>
+        </div>
+        <div class="field">
+          <label for="details">Une précision à nous donner&nbsp;? <span>(facultatif)</span></label>
+          <textarea id="details" name="details" placeholder="Ce que vous voulez montrer, une idée de décor, un exemple de pub qui vous plaît…"></textarea>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button type="button" class="link-back" data-back>← Retour</button>
+        <button type="button" class="btn btn-primary" data-next>Continuer <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="step" data-step="delai" hidden>
+      <span class="step-count"></span>
+      <h1>Pour quand en avez-vous besoin&nbsp;?</h1>
+      <div class="choices">
+        <button type="button" class="choice" data-value="Dès que possible"><span><strong>Dès que possible</strong></span></button>
+        <button type="button" class="choice" data-value="Dans le mois"><span><strong>Dans le mois</strong></span></button>
+        <button type="button" class="choice" data-value="Pas d'urgence"><span><strong>Pas d'urgence</strong></span></button>
+      </div>
+      <div class="step-actions"><button type="button" class="link-back" data-back>← Retour</button></div>
+    </section>
+
+    <section class="step" data-step="coordonnees" hidden>
+      <span class="step-count"></span>
+      <h1>Où peut-on vous répondre&nbsp;?</h1>
+      <p class="hint">Adrien vous recontacte personnellement.</p>
+      <div class="fields cols-2">
+        <div class="field" data-required>
+          <label for="prenom">Votre prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name">
+          <p class="error">Indiquez votre prénom.</p>
+        </div>
+        <div class="field">
+          <label for="marque">Votre marque <span>(facultatif)</span></label>
+          <input id="marque" name="marque" type="text" autocomplete="organization">
+        </div>
+        <div class="field" data-required data-type="email">
+          <label for="email">Votre e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <p class="error">Indiquez une adresse e-mail valide.</p>
+        </div>
+        <div class="field">
+          <label for="tel">Votre téléphone <span>(facultatif)</span></label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="societe2">Ne pas remplir</label>
+        <input id="societe2" name="societe2" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="recap" id="recap" aria-live="polite"></div>
+      <p class="warn" id="warn" hidden></p>
+
+      <div class="step-actions">
+        <button type="button" class="link-back" data-back>← Retour</button>
+        <button type="submit" class="btn btn-primary" id="send">Envoyer ma demande <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="step done" data-step="merci" hidden>
+      <div class="big" aria-hidden="true">
+        <svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8.5" fill="none" stroke="#0f0f11" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1 id="merci-titre" tabindex="-1">C'est envoyé, merci&nbsp;!</h1>
+      <p id="merci-texte">Adrien a bien reçu votre demande et vous répond par e-mail.</p>
+      <a class="btn btn-ghost" href="index.html">Retour au site</a>
+    </section>
+
+  </form>
+</main>
+
+<script src="config.js"></script>
+<script src="contact.js"></script>
+</body>
+</html>
