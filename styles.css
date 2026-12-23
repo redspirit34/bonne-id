@@ -62,7 +62,7 @@ p { margin: 0; }
 .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .logo span { background: var(--accent); color: var(--ink); padding: 1px 9px 3px; border-radius: 9px; }
 .nav { display: flex; align-items: center; gap: 28px; }
-.nav a:not(.btn) { text-decoration: none; font-size: 15px; font-weight: 600; color: #d9d6cd; }
+.nav a:not(.btn) { white-space: nowrap; text-decoration: none; font-size: 15px; font-weight: 600; color: #d9d6cd; }
 .nav a:not(.btn):hover { color: #fff; }
 
 /* ---------- Accroche ---------- */
@@ -306,6 +306,7 @@ p { margin: 0; }
 
 /* ---------- Adaptation aux petits écrans ---------- */
 @media (max-width: 960px) {
+  .nav a:not(.btn) { display: none; }
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .ticket { width: 92%; max-width: 460px; }
   .works { grid-template-columns: 1fr 1fr; }

@@ -5,7 +5,7 @@
   var PACKS = {
     packshot: { nom: "Packshot", prix: 149 },
     situation: { nom: "Situation", prix: 249 },
-    acteur: { nom: "Situation + acteur", prix: 399 },
+    figurant: { nom: "Situation + figurant", prix: 399 },
     conseil: { nom: "À définir ensemble", prix: null }
   };
   var QUANTITES = {
@@ -22,7 +22,15 @@
     trois: { nom: "Vertical, carré et large", supplement: 39 }
   };
 
-  var ORDER = ["pack", "quantite", "format", "produit", "delai", "coordonnees"];
+  var FIGURANT_SUPP = 80; // € HT par figurant supplémentaire et par vidéo (un figurant est compris)
+  var BASE = ["pack", "quantite", "format", "produit", "delai", "coordonnees"];
+  // La question sur les figurants n'apparaît que pour le pack Situation + figurant
+  function order() {
+    return answers.pack === "figurant" ? ["pack", "figurants"].concat(BASE.slice(1)) : BASE;
+  }
+  function figurants() {
+    return answers.pack === "figurant" ? Number(answers.figurants || 1) : 0;
+  }
   var answers = {};
   var form = document.getElementById("form");
   var bar = document.getElementById("bar");
@@ -38,12 +46,12 @@
   function show(name, focusFirst) {
     Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
     current = name;
-    var i = ORDER.indexOf(name);
-    var pct = name === "merci" ? 100 : Math.round((i / ORDER.length) * 100);
+    var i = order().indexOf(name);
+    var pct = name === "merci" ? 100 : Math.round((i / order().length) * 100);
     bar.style.width = pct + "%";
     progress.setAttribute("aria-valuenow", pct);
     var count = steps[name].querySelector(".step-count");
-    if (count) count.textContent = "Question " + (i + 1) + " sur " + ORDER.length;
+    if (count) count.textContent = "Question " + (i + 1) + " sur " + order().length;
     if (name === "coordonnees") renderRecap();
     window.scrollTo(0, 0);
     if (focusFirst !== false) {
@@ -54,18 +62,19 @@
   }
 
   function next() {
-    var i = ORDER.indexOf(current);
-    if (i < ORDER.length - 1) show(ORDER[i + 1]);
+    var i = order().indexOf(current);
+    if (i < order().length - 1) show(order()[i + 1]);
   }
   function back() {
-    var i = ORDER.indexOf(current);
-    if (i > 0) show(ORDER[i - 1]);
+    var i = order().indexOf(current);
+    if (i > 0) show(order()[i - 1]);
   }
 
   function estimate() {
     var pack = PACKS[answers.pack], q = QUANTITES[answers.quantite], f = FORMATS[answers.format];
     if (!pack || !q || !f || pack.prix === null) return null;
-    var total = q.n * (pack.prix + f.supplement) * (1 - q.remise);
+    var extra = Math.max(0, figurants() - 1) * FIGURANT_SUPP;
+    var total = q.n * (pack.prix + f.supplement + extra) * (1 - q.remise);
     return { total: Math.round(total * 100) / 100, exact: q.exact, remise: q.remise };
   }
 
@@ -78,6 +87,10 @@
       ["Format", f ? f.nom + ", en 4K" : "—"],
       ["Délai souhaité", answers.delai || "—"]
     ];
+    if (answers.pack === "figurant") {
+      var nf = figurants();
+      rows.splice(1, 0, ["Figurants", nf + (nf > 1 ? " (dont " + (nf - 1) + " en supplément)" : " (compris)")]);
+    }
     var html = "<h2>Votre commande</h2><dl>" + rows.map(function (r) {
       return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
     }).join("") + "</dl>";
@@ -111,6 +124,7 @@
       "Nouvelle commande depuis le site Bonne id",
       "",
       "Pack : " + pack.nom,
+      "Figurants : " + (answers.pack === "figurant" ? figurants() : "—"),
       "Quantité : " + q.nom,
       "Format : " + f.nom,
       "Délai souhaité : " + answers.delai,
@@ -207,7 +221,7 @@
     answers.pack = pre;
     var chosen = steps.pack.querySelector('.choice[data-value="' + pre + '"]');
     if (chosen) chosen.setAttribute("aria-pressed", "true");
-    show("quantite", false);
+    show(order()[1], false);
   } else {
     show("pack", false);
   }
