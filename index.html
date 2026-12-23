@@ -37,6 +37,7 @@
           <a class="btn btn-ghost" href="#offre">Voir les tarifs</a>
         </div>
         <ul class="trust">
+          <li>Vrai tournage, montage fait main, sans IA</li>
           <li>Monteur professionnel depuis 2023</li>
           <li>Sony A7S&nbsp;III et stabilisateur DJI Ronin</li>
           <li data-malt hidden>★ <span data-malt-note></span> sur 5 sur Malt</li>
@@ -284,21 +285,34 @@
       </div>
       <div class="roi" id="rentabilite">
         <div class="roi-left">
-          <h3>149&nbsp;€, c'est combien de ventes&nbsp;?</h3>
-          <p>Indiquez ce que vous gagnez sur une vente. On vous dit en combien de ventes votre vidéo est remboursée.</p>
+          <h3>Combien une vidéo peut vous rapporter&nbsp;?</h3>
+          <p>Entrez vos chiffres. Le simulateur montre à partir de quand la vidéo est remboursée, et ce qu'elle vous rapporte ensuite.</p>
           <div class="roi-packs" role="group" aria-label="Pack">
             <button type="button" class="roi-pack" data-nom="Packshot" data-prix="149" aria-pressed="true">Packshot</button>
             <button type="button" class="roi-pack" data-nom="Situation" data-prix="249" aria-pressed="false">Situation</button>
             <button type="button" class="roi-pack" data-nom="Situation + figurant" data-prix="399" aria-pressed="false">Situation + figurant</button>
           </div>
-          <label for="marge">Votre marge sur une vente</label>
-          <div class="roi-input"><input id="marge" type="number" inputmode="decimal" min="1" step="1" value="20"><span>€</span></div>
+          <div class="roi-fields">
+            <div>
+              <label for="marge">Votre marge sur une vente</label>
+              <div class="roi-input"><input id="marge" type="number" inputmode="decimal" min="1" step="1" value="20"><span>€</span></div>
+            </div>
+            <div>
+              <label for="ventes">Vos ventes par mois aujourd'hui</label>
+              <div class="roi-input"><input id="ventes" type="number" inputmode="numeric" min="1" step="1" value="100"><span>ventes</span></div>
+            </div>
+          </div>
+          <label for="hausse">Hausse de vos ventes avec la vidéo&nbsp;: <b id="hausse-val">10&nbsp;%</b></label>
+          <input id="hausse" class="roi-range" type="range" min="1" max="50" step="1" value="10">
+          <p class="roi-note">Simulation faite à partir de vos chiffres et de la hausse que vous choisissez. La hausse réelle dépend de votre produit et de la diffusion de la vidéo.</p>
         </div>
-        <div class="roi-result" aria-live="polite">
-          <span>Remboursée en</span>
-          <b id="roi-n">8</b>
-          <span id="roi-unit">ventes</span>
-          <p id="roi-text"></p>
+        <div class="roi-result">
+          <div class="roi-kpis">
+            <div><span>Remboursée en</span><b id="k-ventes">8</b><small>ventes<br><em id="k-delai"></em></small></div>
+            <div><span>Gain en plus par mois</span><b id="k-mois"></b><small id="k-plus"></small></div>
+            <div><span>Gain net sur un an</span><b id="k-an"></b><small>prix de la vidéo déduit</small></div>
+          </div>
+          <svg id="roi-chart" viewBox="0 0 520 250" role="img" aria-label="Courbe du gain cumulé sur douze mois, prix de la vidéo déduit"></svg>
         </div>
       </div>
     </div>
@@ -307,8 +321,8 @@
   <section class="section section-dark" id="pourquoi">
     <div class="wrap">
       <div class="section-head">
-        <h2>Une pub se gagne au montage. C'est notre métier.</h2>
-        <p>Bonne id, c'est Adrien, monteur professionnel et spécialiste de ce qui fait qu'une vidéo se regarde&nbsp;: l'accroche, le cut et le rythme. Il sait quels plans tourner parce qu'il sait déjà comment il va les monter.</p>
+        <h2>Un vrai tournage, un vrai monteur. Pas d'IA.</h2>
+        <p>Derrière Bonne id, il y a une personne&nbsp;: Adrien, monteur professionnel. Il filme votre vrai produit et monte chaque vidéo à la main, plan par plan. Aucune image générée, un rendu propre et vivant.</p>
       </div>
       <ul class="skills">
         <li><b>L'accroche</b>Les trois premières secondes, celles qui arrêtent le pouce. Le «&nbsp;hook&nbsp;», c'est sa spécialité.</li>
@@ -356,6 +370,10 @@
         <details>
           <summary>Est-ce que la vidéo va vraiment augmenter mes ventes&nbsp;?</summary>
           <p>Personne ne peut vous le garantir, et on ne le fera pas. Ce qu'on peut vous dire&nbsp;: à 149&nbsp;€, il suffit de quelques ventes pour rembourser la vidéo, et les trois accroches sont là pour vous laisser tester ce qui marche chez vous. Faites le calcul avec votre marge, plus haut sur cette page.</p>
+        </details>
+        <details>
+          <summary>Est-ce que les vidéos sont faites avec de l'IA&nbsp;?</summary>
+          <p>Non. Votre produit est réellement filmé, et chaque vidéo est montée à la main par Adrien. Vos clients voient exactement ce qu'ils vont recevoir, pas une image générée.</p>
         </details>
         <details>
           <summary>Je vends sur Amazon, c'est adapté&nbsp;?</summary>
