@@ -45,13 +45,24 @@
 .malt blockquote { color: var(--muted-dark); }
 .skills li { color: var(--muted-dark); }
 
-/* ---------- Mode Artisans : prune et rose (le rose est la couleur « services » de la DA) ---------- */
-body.local { --accent: #FFBCCD; --accent-dark: #C92E19; }
-body.local .btn-primary:hover { background: #FF5637; }
-body.local .steps li:before { color: var(--ink); }
-body.local .progress i { background: var(--ink); }
-body.local .choice[aria-pressed="true"] { background: var(--rose); }
-body.local .bi-eye::before, body.local .tag::before, body.local .step-count::before { background: #FF5637; }
+/* ---------- Mode Artisans : haut de page prune, accent tomate comme le reste du site
+   (le rose et le bleu clair ont été écartés par Rémi pour ce mode) ---------- */
+body.local { --accent: #FF5637; --accent-dark: #C92E19; }
+body.local .btn-primary:hover { background: #FF7A5F; color: var(--ink); }
+body.local .btn-dark:hover { background: var(--accent); color: var(--ink); }
+body.local .choice:hover { background: #FFF1E6; }
+body.local .choice[aria-pressed="true"] { background: #FFE1CB; }
+body.local .pack-badge { background: var(--ink); color: var(--paper); }
+body.local .bi-ribbon { background: var(--ink-2); color: var(--paper); }
+body.local .checks li::before { background-color: var(--accent); }
+body.local .discount .when { background: var(--ink); color: var(--paper); }
+body.local .cta { background: var(--ink); color: var(--paper); }
+body.local .cta .btn { background: var(--accent); color: var(--ink); }
+body.local .cta .btn:hover { background: #FF7A5F; }
+body.local .recap { background: #FFF1E6; }
+body.local .video-play:hover { background: var(--accent); }
+body.local .bi-cut:hover .bi-play { background: var(--accent); }
+body.local ::selection { background: var(--accent); }
 
 /* ---------- Tablette et téléphone ---------- */
 @media (max-width: 960px) {
