@@ -19,7 +19,7 @@ window.BONNE_ID = {
   formEndpoint: "",
 
   // Ville affichée en pied de page
-  ville: "Nîmes",
+  ville: "Saint-Dionisy (Gard)",
 
   /* ---------- Identité légale ----------
      Affichée dans les mentions légales, les CGV, la politique de confidentialité,
