@@ -31,17 +31,19 @@ window.BONNE_ID = {
 
     // Forme de l'entreprise, écrite en toutes lettres. Exemples :
     // "Entrepreneur individuel (EI), micro-entrepreneur" ou "SASU au capital de 1 000 €"
-    statut: "",
+    // Source : fiche INPI de l'entreprise (SIREN 848 134 318), consultée le 24/12/2026.
+    // « micro-entrepreneur » à ajouter si c'est le régime d'Adrien (la fiche ne le dit pas).
+    statut: "Entrepreneur individuel (EI)",
 
     // Numéro SIRET (14 chiffres)
-    siret: "",
+    siret: "848 134 318 00023",
 
     // Immatriculation. Exemples : "RNE, sous le numéro SIREN indiqué ci-dessus"
     // ou "RCS Nîmes 123 456 789"
-    immatriculation: "",
+    immatriculation: "Registre national des entreprises (RNE), SIREN 848 134 318, immatriculé le 1er mars 2019",
 
     // Adresse professionnelle (adresse de domiciliation de l'entreprise)
-    adresse: "",
+    adresse: "2 avenue d'Encombe, 30111 Congénies",
 
     // Téléphone professionnel
     telephone: "",
