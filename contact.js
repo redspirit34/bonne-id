@@ -233,8 +233,8 @@
       .catch(function () { return null; });
     return Promise.race([appel, limite]);
   }
-  // Demandé dès l'ouverture de la page : au moment d'envoyer, on sait déjà si l'API est là.
-  var jetonApi = lireSession();
+  // Demandé seulement au moment d'envoyer : aucun cookie n'est déposé chez un visiteur qui ne fait que lire la page.
+  var jetonApi = null;
 
   function champ(id) { return document.getElementById(id).value.trim(); }
   /* Ce que POST api/demandes attend (voir serveur/API.md). Le prix n'est pas envoyé : le serveur le recalcule. */
@@ -266,6 +266,7 @@
   /* Renvoie une promesse : true si la demande a été traitée par l'API (succès ou erreur affichée),
      false s'il faut se replier sur l'envoi d'origine. */
   function envoyerParApi(warn, btn) {
+    if (!jetonApi) jetonApi = lireSession();
     return jetonApi.then(function (csrf) {
       if (!csrf) return false;
       btn.disabled = true;

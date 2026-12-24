@@ -42,11 +42,11 @@
 }
 </script>
 <!-- seo:fin -->
-<link rel="stylesheet" href="styles.css?v=20261224091825">
-<link rel="stylesheet" href="identite/theme.css?v=20261224091825">
-<link rel="stylesheet" href="identite/adaptation.css?v=20261224091825">
-<link rel="stylesheet" href="identite/visuels/site.css?v=20261224091825">
-<link rel="stylesheet" href="identite/legal.css?v=20261224091825">
+<link rel="stylesheet" href="styles.css?v=20261224092916">
+<link rel="stylesheet" href="identite/theme.css?v=20261224092916">
+<link rel="stylesheet" href="identite/adaptation.css?v=20261224092916">
+<link rel="stylesheet" href="identite/visuels/site.css?v=20261224092916">
+<link rel="stylesheet" href="identite/legal.css?v=20261224092916">
 <link rel="icon" type="image/svg+xml" href="identite/marque/favicon.svg">
 </head>
 <body class="pg-page">
@@ -246,91 +246,11 @@
   </div>
 </footer>
 
-<script src="config.js?v=20261224091825"></script>
-<script src="consentement.js?v=20261224091825"></script>
-<script src="site.js?v=20261224091825"></script>
-<script src="legal.js?v=20261224091825"></script>
-<script src="identite/films.js?v=20261224091825" defer></script>
-<script>
-/* Demande d'audit : même envoi que contact.js (adresse formEndpoint de config.js si elle est renseignée,
-   sinon ouverture de la messagerie du visiteur vers l'e-mail de config.js). */
-(function () {
-  var cfg = window.BONNE_ID || {};
-  var form = document.getElementById("audit");
-  if (!form) return;
-  var alerte = document.getElementById("audit-alerte");
-  var bouton = document.getElementById("audit-envoyer");
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-
-  function valider() {
-    var ok = true, premier = null;
-    form.querySelectorAll(".field[data-required]").forEach(function (champ) {
-      var saisie = champ.querySelector("input, textarea");
-      var valeur = saisie.value.trim();
-      var bon = valeur.length > 3;
-      if (bon && champ.dataset.type === "email") bon = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valeur);
-      champ.classList.toggle("invalid", !bon);
-      if (!bon) { ok = false; premier = premier || saisie; }
-    });
-    if (premier) premier.focus();
-    return ok;
-  }
-
-  function terminer(titre, texte) {
-    if (titre) document.getElementById("audit-ok-titre").innerHTML = titre;
-    if (texte) document.getElementById("audit-ok-texte").textContent = texte;
-    form.querySelector(".pg-form-champs").hidden = true;
-    document.getElementById("audit-titre").hidden = true;
-    document.getElementById("audit-ok").hidden = false;
-    document.getElementById("audit-ok-titre").focus({ preventScroll: true });
-  }
-
-  form.addEventListener("input", function (ev) {
-    var champ = ev.target.closest(".field.invalid");
-    if (champ) champ.classList.remove("invalid");
-  });
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    alerte.hidden = true;
-    if (document.getElementById("a-societe2").value) return; // robot
-    if (!valider()) return;
-    var sujet = "Audit gratuit de fiche Amazon : " + (v("a-prenom") || v("a-email"));
-    var texte = [
-      "Demande d'audit vidéo gratuit d'une fiche Amazon",
-      "",
-      "Fiche Amazon : " + v("a-fiche"),
-      "Prénom : " + (v("a-prenom") || "non précisé"),
-      "E-mail : " + v("a-email"),
-      "Ce que la vidéo devrait montrer : " + (v("a-souhait") || "non précisé"),
-      "",
-      "Demande envoyée depuis la page audit-gratuit-fiche-amazon.html"
-    ].join("\n");
-
-    if (cfg.formEndpoint) {
-      bouton.disabled = true;
-      var donnees = new FormData();
-      donnees.append("subject", sujet);
-      donnees.append("email", v("a-email"));
-      donnees.append("message", texte);
-      fetch(cfg.formEndpoint, { method: "POST", body: donnees, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); terminer(); })
-        .catch(function () {
-          bouton.disabled = false;
-          alerte.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez" + (cfg.email ? ", ou écrivez directement à " + cfg.email + "." : ".");
-          alerte.hidden = false;
-        });
-      return;
-    }
-    if (cfg.email) {
-      window.location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(texte);
-      terminer("Plus qu'un clic&nbsp;!", "Votre messagerie vient de s'ouvrir avec votre demande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'est ouvert, écrivez à " + cfg.email + ".");
-      return;
-    }
-    alerte.textContent = "L'envoi n'est pas encore branché : renseignez l'adresse e-mail dans le fichier config.js.";
-    alerte.hidden = false;
-  });
-})();
-</script>
+<script src="config.js?v=20261224092916"></script>
+<script src="consentement.js?v=20261224092916"></script>
+<script src="site.js?v=20261224092916"></script>
+<script src="legal.js?v=20261224092916"></script>
+<script src="identite/films.js?v=20261224092916" defer></script>
+<script src="audit.js?v=20261224092916"></script>
 </body>
 </html>

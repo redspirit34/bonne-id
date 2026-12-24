@@ -48,7 +48,8 @@
       .catch(function () { return null; });
     return Promise.race([appel, limite]);
   }
-  var jetonApi = lireSession();
+  // Demandé seulement au moment d'envoyer : aucun cookie n'est déposé chez un visiteur qui ne fait que lire la page.
+  var jetonApi = null;
 
   function poster(csrf, corps) {
     return fetch("api/demandes", {
@@ -62,6 +63,7 @@
   }
   /* true : la demande a été traitée par l'API (succès ou erreur affichée) ; false : envoi d'origine. */
   function envoyerParApi() {
+    if (!jetonApi) jetonApi = lireSession();
     return jetonApi.then(function (csrf) {
       if (!csrf) return false;
       bouton.disabled = true;
