@@ -143,11 +143,19 @@
     }
   }
 
-  /* --- Vidéos : elles tournent sans le son quand elles sont à l'écran,
-         et se lancent avec le son au clic. --- */
+  /* --- Vidéos : après accord du visiteur (consentement.js), elles tournent sans le son
+         quand elles sont à l'écran et se lancent avec le son au clic.
+         Sans accord, aucun lecteur YouTube ou Vimeo ne se charge tout seul : la vignette locale
+         reste affichée, et un clic affiche une courte information avant de charger la vidéo. --- */
   var videos = document.querySelectorAll(".video[data-yt], .video[data-vimeo]");
   if (!videos.length) return;
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Sans consentement.js, on se comporte comme si le visiteur n'avait rien accepté
+  var accord = window.BonneIdConsent || {
+    etat: function () { return false; },
+    demander: function (service, suite) { suite(); },
+    surChangement: function () {}
+  };
 
   function src(box, sound) {
     var id = box.dataset.vimeo;
@@ -165,6 +173,7 @@
     var f = document.createElement("iframe");
     f.src = src(box, sound);
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
     f.title = (box.querySelector("img") || {}).alt || "Vidéo";
     if (sound) {
       f.className = "on";
@@ -183,23 +192,47 @@
     if (f) f.remove();
   }
 
+  // Libellé du bouton : « Avec le son » quand la vidéo tourne déjà, « Lire la vidéo » sinon
+  function labels() {
+    var tourne = accord.etat() === true && !calm;
+    videos.forEach(function (box) {
+      var btn = box.querySelector(".video-play");
+      if (btn && btn.lastChild) btn.lastChild.textContent = tourne ? " Avec le son" : " Lire la vidéo";
+    });
+  }
+
   videos.forEach(function (box) {
     var btn = box.querySelector(".video-play");
     if (btn) btn.addEventListener("click", function () {
-      box.dataset.sound = "1";
-      mount(box, true);
-      btn.remove();
+      accord.demander(box.dataset.vimeo ? "vimeo" : "youtube", function () {
+        box.dataset.sound = "1";
+        mount(box, true);
+        btn.remove();
+      });
     });
   });
+  labels();
 
-  if (calm || !("IntersectionObserver" in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var box = e.target;
-      if (box.dataset.sound) return;
-      if (e.isIntersecting) { if (!box.querySelector("iframe")) mount(box, false); }
-      else unmount(box);
-    });
-  }, { threshold: 0.4 });
-  videos.forEach(function (box) { io.observe(box); });
+  var io = null;
+  function autoplay() {
+    labels();
+    if (accord.etat() !== true) {
+      // Refus ou retrait de l'accord : on arrête les lecteurs lancés automatiquement
+      if (io) { io.disconnect(); io = null; }
+      videos.forEach(function (box) { if (!box.dataset.sound) unmount(box); });
+      return;
+    }
+    if (io || calm || !("IntersectionObserver" in window)) return;
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var box = e.target;
+        if (box.dataset.sound) return;
+        if (e.isIntersecting) { if (!box.querySelector("iframe")) mount(box, false); }
+        else unmount(box);
+      });
+    }, { threshold: 0.4 });
+    videos.forEach(function (box) { io.observe(box); });
+  }
+  accord.surChangement(autoplay);
+  autoplay();
 })();

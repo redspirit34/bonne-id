@@ -2,13 +2,50 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commander mes vidéos — Bonne id</title>
-<meta name="description" content="Commandez vos vidéos produit en quelques questions : pack, quantité, format. Prix fixes, expédition aller-retour comprise.">
-<link rel="stylesheet" href="styles.css?v=20261223160050">
-<link rel="stylesheet" href="identite/theme.css?v=20261223160050">
-<link rel="stylesheet" href="identite/adaptation.css?v=20261223160050">
+<title>Commander vos vidéos ou être rappelé | Bonne id</title>
+<meta name="description" content="Quelques questions, deux minutes : commandez vos vidéos produit à prix fixe, ou décrivez votre projet de tournage à Nîmes et dans le Gard.">
+<!-- seo:debut (écrit par seo/generer-pages.py, ne pas modifier à la main) -->
+<link rel="canonical" href="https://redspirit34.github.io/bonne-id/contact.html">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bonne id">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Commander vos vidéos ou être rappelé">
+<meta property="og:description" content="Quelques questions, deux minutes : commandez vos vidéos produit à prix fixe, ou décrivez votre projet de tournage à Nîmes et dans le Gard.">
+<meta property="og:url" content="https://redspirit34.github.io/bonne-id/contact.html">
+<meta property="og:image" content="https://redspirit34.github.io/bonne-id/identite/partage/bonne-id-e-commerce.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bonne id : vidéos produit pour e-commerçants et vendeurs Amazon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2B1120">
+<link rel="apple-touch-icon" href="identite/marque/apple-touch-icon.png">
+<link rel="preload" href="identite/polices/Anton.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://redspirit34.github.io/bonne-id/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact"
+    }
+  ]
+}
+</script>
+<!-- seo:fin -->
+<link rel="stylesheet" href="styles.css?v=20261224084241">
+<link rel="stylesheet" href="identite/theme.css?v=20261224084241">
+<link rel="stylesheet" href="identite/adaptation.css?v=20261224084241">
+<link rel="stylesheet" href="identite/legal.css?v=20261224084241">
 <link rel="icon" type="image/svg+xml" href="identite/marque/favicon.svg">
 </head>
 <body class="contact-page">
@@ -20,11 +57,12 @@
 <div class="progress" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
 
 <main class="funnel">
+  <h1 class="sr-seul">Commander vos vidéos ou être rappelé</h1>
   <form id="form" novalidate>
 
     <section class="step" data-step="pack">
       <span class="step-count"></span>
-      <h1>Quel type de vidéo vous faut-il&nbsp;?</h1>
+      <h2>Quel type de vidéo vous faut-il&nbsp;?</h2>
       <p class="hint">Chaque vidéo est livrée avec trois accroches différentes.</p>
       <div class="choices">
         <button type="button" class="choice" data-value="packshot">
@@ -47,7 +85,7 @@
 
     <section class="step" data-step="figurants" hidden>
       <span class="step-count"></span>
-      <h1>Combien de figurants à l'image&nbsp;?</h1>
+      <h2>Combien de figurants à l'image&nbsp;?</h2>
       <p class="hint">Un figurant est compris dans le pack.</p>
       <div class="choices cols-2">
         <button type="button" class="choice" data-value="1"><span><strong>1 figurant</strong></span><span class="side">Compris</span></button>
@@ -60,7 +98,7 @@
 
     <section class="step" data-step="quantite" hidden>
       <span class="step-count"></span>
-      <h1>Combien de vidéos&nbsp;?</h1>
+      <h2>Combien de vidéos&nbsp;?</h2>
       <p class="hint">À partir de trois vidéos, le prix baisse sur toute la commande.</p>
       <div class="choices cols-2">
         <button type="button" class="choice" data-value="1"><span><strong>1 vidéo</strong></span></button>
@@ -74,7 +112,7 @@
 
     <section class="step" data-step="format" hidden>
       <span class="step-count"></span>
-      <h1>Dans quel format&nbsp;?</h1>
+      <h2>Dans quel format&nbsp;?</h2>
       <p class="hint">Toutes les vidéos sont livrées en 4K.</p>
       <div class="choices">
         <button type="button" class="choice" data-value="vertical">
@@ -96,7 +134,7 @@
 
     <section class="step" data-step="produit" hidden>
       <span class="step-count"></span>
-      <h1>Parlez-nous de votre produit</h1>
+      <h2>Parlez-nous de votre produit</h2>
       <p class="hint">Un lien suffit. On regarde votre boutique avant de vous répondre.</p>
       <div class="fields">
         <div class="field" data-required>
@@ -117,7 +155,7 @@
 
     <section class="step" data-step="formule" hidden>
       <span class="step-count"></span>
-      <h1>Quelle formule vous tente&nbsp;?</h1>
+      <h2>Quelle formule vous tente&nbsp;?</h2>
       <p class="hint">Ce sont des points de départ&nbsp;: on ajuste ensemble.</p>
       <div class="choices">
         <button type="button" class="choice" data-value="demi">
@@ -140,7 +178,7 @@
 
     <section class="step" data-step="activite" hidden>
       <span class="step-count"></span>
-      <h1>Quelle est votre activité&nbsp;?</h1>
+      <h2>Quelle est votre activité&nbsp;?</h2>
       <div class="choices cols-2">
         <button type="button" class="choice" data-value="Artisan"><span><strong>Artisan</strong><small>Atelier, chantier, savoir-faire</small></span></button>
         <button type="button" class="choice" data-value="Commerce ou restaurant"><span><strong>Commerce ou restaurant</strong><small>Boutique, produits, équipe</small></span></button>
@@ -152,7 +190,7 @@
 
     <section class="step" data-step="objectif" hidden>
       <span class="step-count"></span>
-      <h1>À quoi serviront vos vidéos&nbsp;?</h1>
+      <h2>À quoi serviront vos vidéos&nbsp;?</h2>
       <div class="choices">
         <button type="button" class="choice" data-value="Réseaux sociaux"><span><strong>Mes réseaux sociaux</strong><small>Instagram, Facebook, TikTok, LinkedIn</small></span></button>
         <button type="button" class="choice" data-value="Publicité"><span><strong>De la publicité</strong><small>Trouver de nouveaux clients près de chez moi</small></span></button>
@@ -165,7 +203,7 @@
 
     <section class="step" data-step="lieu" hidden>
       <span class="step-count"></span>
-      <h1>Où se passerait le tournage&nbsp;?</h1>
+      <h2>Où se passerait le tournage&nbsp;?</h2>
       <p class="hint">Le déplacement est compris dans un rayon de 30&nbsp;km autour de Nîmes.</p>
       <div class="fields">
         <div class="field" data-required>
@@ -186,7 +224,7 @@
 
     <section class="step" data-step="delai" hidden>
       <span class="step-count"></span>
-      <h1>Pour quand en avez-vous besoin&nbsp;?</h1>
+      <h2>Pour quand en avez-vous besoin&nbsp;?</h2>
       <div class="choices">
         <button type="button" class="choice" data-value="Dès que possible"><span><strong>Dès que possible</strong></span></button>
         <button type="button" class="choice" data-value="Dans le mois"><span><strong>Dans le mois</strong></span></button>
@@ -197,7 +235,7 @@
 
     <section class="step" data-step="coordonnees" hidden>
       <span class="step-count"></span>
-      <h1>Où vous envoyer la suite&nbsp;?</h1>
+      <h2>Où vous envoyer la suite&nbsp;?</h2>
       <p class="hint">Adrien vous confirme la commande et vous envoie le lien de paiement et l'adresse où poster votre produit.</p>
       <div class="fields cols-2">
         <div class="field" data-required>
@@ -225,19 +263,26 @@
       </div>
 
       <div class="recap" id="recap" aria-live="polite"></div>
+
+      <div class="accord" id="accord">
+        <input type="checkbox" id="cgv" name="cgv" aria-describedby="cgv-erreur">
+        <label for="cgv">Je commande pour mon activité professionnelle et j'accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</label>
+        <p class="error" id="cgv-erreur">Cochez cette case pour envoyer votre commande.</p>
+      </div>
       <p class="warn" id="warn" hidden></p>
 
       <div class="step-actions">
         <button type="button" class="link-back" data-back>← Retour</button>
         <button type="submit" class="btn btn-primary" id="send">Envoyer ma commande <span class="arrow" aria-hidden="true">→</span></button>
       </div>
+      <p class="rgpd">Les informations saisies servent à traiter votre demande et à vous recontacter. Elles sont destinées à Adrien Monier (Bonne id) et conservées 3 ans au plus si votre demande reste sans suite. Vous pouvez y accéder, les faire corriger ou effacer, ou vous opposer à leur utilisation en écrivant à <a data-legal="email" href="#"></a>. En savoir plus : <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
     </section>
 
     <section class="step done" data-step="merci" hidden>
       <div class="big" aria-hidden="true">
         <svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8.5" fill="none" stroke="#0f0f11" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h1 id="merci-titre" tabindex="-1">C'est envoyé, merci&nbsp;!</h1>
+      <h2 id="merci-titre" tabindex="-1">C'est envoyé, merci&nbsp;!</h2>
       <p id="merci-texte">Adrien a bien reçu votre commande. Il vous envoie par e-mail le lien de paiement et l'adresse où poster votre produit.</p>
       <a class="btn btn-ghost" href="index.html">Retour au site</a>
     </section>
@@ -245,7 +290,13 @@
   </form>
 </main>
 
-<script src="config.js?v=20261223160050"></script>
-<script src="contact.js?v=20261223160050"></script>
+<footer class="footer">
+  <nav class="footer-legal" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><button type="button" data-cookies>Gérer mes cookies</button></nav>
+</footer>
+
+<script src="config.js?v=20261224084241"></script>
+<script src="consentement.js?v=20261224084241"></script>
+<script src="contact.js?v=20261224084241"></script>
+<script src="legal.js?v=20261224084241"></script>
 </body>
 </html>

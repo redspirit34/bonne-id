@@ -67,8 +67,8 @@
     if (name === "coordonnees") renderRecap();
     window.scrollTo(0, 0);
     if (focusFirst !== false) {
-      var target = steps[name].querySelector("input, textarea") || steps[name].querySelector("h1");
-      if (target && target.tagName === "H1") target.setAttribute("tabindex", "-1");
+      var target = steps[name].querySelector("input, textarea") || steps[name].querySelector("h2");
+      if (target && target.tagName === "H2") target.setAttribute("tabindex", "-1");
       if (target) target.focus({ preventScroll: true });
     }
   }
@@ -135,6 +135,13 @@
       field.classList.toggle("invalid", !valid);
       if (!valid) { ok = false; first = first || input; }
     });
+    // Acceptation des CGV : obligatoire pour une commande (pas pour une demande de rappel)
+    var accord = step.querySelector(".accord");
+    if (accord && !accord.hidden) {
+      var coche = accord.querySelector("input").checked;
+      accord.classList.toggle("invalid", !coche);
+      if (!coche) { ok = false; first = first || accord.querySelector("input"); }
+    }
     if (first) first.focus();
     return ok;
   }
@@ -177,7 +184,9 @@
       "Prénom : " + v("prenom"),
       "Marque : " + (v("marque") || "—"),
       "E-mail : " + v("email"),
-      "Téléphone : " + (v("tel") || "—")
+      "Téléphone : " + (v("tel") || "—"),
+      "",
+      "Commande passée à titre professionnel, conditions générales de vente acceptées" + ((cfg.legal || {}).dateMaj ? " (version du " + cfg.legal.dateMaj + ")" : "") + "."
     ];
     return lines.join("\n");
   }
@@ -250,6 +259,10 @@
     var field = ev.target.closest(".field.invalid");
     if (field) field.classList.remove("invalid");
   });
+  form.addEventListener("change", function (ev) {
+    var accord = ev.target.closest(".accord.invalid");
+    if (accord && ev.target.checked) accord.classList.remove("invalid");
+  });
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (current !== "coordonnees") return;
@@ -259,11 +272,11 @@
   /* --- Départ --- */
   if (LOCAL) {
     // Textes du dernier écran adaptés au tournage sur place : on rappelle le client
-    document.title = "Parler de mon projet — Bonne id";
+    document.title = "Parler de mon projet | Bonne id";
     document.body.classList.add("local");
     document.querySelectorAll('a[href="index.html"]').forEach(function (a) { a.href = "entreprises.html"; });
     var co = steps.coordonnees;
-    co.querySelector("h1").innerHTML = "Comment vous joindre&nbsp;?";
+    co.querySelector("h2").innerHTML = "Comment vous joindre&nbsp;?";
     co.querySelector(".hint").textContent = "Adrien vous rappelle pour préparer un tournage sur mesure.";
     document.querySelector('label[for="marque"]').innerHTML = "Votre entreprise <span>(facultatif)</span>";
     var telField = document.getElementById("tel").closest(".field");
@@ -271,7 +284,9 @@
     telField.querySelector("label").textContent = "Votre téléphone";
     telField.insertAdjacentHTML("beforeend", '<p class="error">Indiquez un numéro pour qu\'Adrien vous rappelle.</p>');
     document.getElementById("send").firstChild.textContent = "Envoyer ma demande ";
-    steps.delai.querySelector("h1").innerHTML = "Pour quand aimeriez-vous tourner&nbsp;?";
+    // Une demande de rappel n'est pas une commande : les CGV s'acceptent avec le devis
+    document.getElementById("accord").hidden = true;
+    steps.delai.querySelector("h2").innerHTML = "Pour quand aimeriez-vous tourner&nbsp;?";
     document.getElementById("merci-texte").textContent = "Adrien a bien reçu votre demande. Il vous rappelle pour préparer votre tournage.";
     var preF = params.get("formule");
     if (preF && FORMULES[preF]) {
